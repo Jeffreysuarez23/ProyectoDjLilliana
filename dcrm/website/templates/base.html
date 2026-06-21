@@ -1,0 +1,437 @@
+{% load static %}
+<!--#region encabezados-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Django CRM - Sistema de gestión de relaciones con clientes">
+    <title>Django CRM ✨</title>
+    <link href="{% static 'css/bootstrap.min.css'%}" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --font-main: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --bg-body: #050510;
+            --bg-surface: rgba(255, 255, 255, 0.02);
+            --bg-glass: rgba(20, 20, 35, 0.4);
+            --border-glass: rgba(0, 240, 255, 0.15);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #00f0ff;
+            --accent-magenta: #e024c3;
+            --accent-purple: #8a2be2;
+            --accent-glow: rgba(0, 240, 255, 0.35);
+            --success: #00ff9d;
+            --warning: #ffb800;
+            --danger: #ff0055;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-body);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Galactic animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(224, 36, 195, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(138, 43, 226, 0.06) 0%, transparent 50%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Starry overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: -100%;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 50px 160px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, rgba(0, 240, 255, 0.9), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: moveStars 120s linear infinite;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        @keyframes moveStars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-50%); }
+        }
+
+        .container.mt-4 {
+            margin-top: 0 !important;
+            padding: 0;
+            max-width: 100%;
+        }
+
+        /* Alert redesign */
+        .alert {
+            font-family: var(--font-main);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: #fbbf24;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            margin: 1rem 2rem;
+            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.25);
+            color: #fbbf24;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.12);
+            border-color: rgba(34, 197, 94, 0.25);
+            color: #4ade80;
+        }
+
+        .alert-danger, .alert-error {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.25);
+            color: #f87171;
+        }
+
+        .alert .btn-close {
+            filter: invert(1) brightness(0.8);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<!--#endregion-->
+<body>
+    {% include 'navbar.html'%}
+    <div class="container mt-4">
+
+        {% if messages %}
+        <div class="crm-messages-container" style="position: fixed; top: 70px; right: 20px; z-index: 1050; max-width: 420px;">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="margin-bottom: 0.5rem;">
+                <strong>{{ message }}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}" ></script>
+
+    <!-- Auto-dismiss de alertas después de 5 segundos -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert-dismissible');
+            alerts.forEach(function(alert) {
+                setTimeout(function() {
+                    const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+                    if (bsAlert) {
+                        alert.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        alert.style.opacity = '0';
+                        alert.style.transform = 'translateX(20px)';
+                        setTimeout(function() { bsAlert.close(); }, 500);
+                    }
+                }, 5000);
+            });
+        });
+    </script>
+
+    <!-- ============================================= -->
+    <!--  MENÚ SPA - Navegación sin recarga de página  -->
+    <!-- ============================================= -->
+    <script>
+    (function() {
+        const contentContainer = document.querySelector('.container.mt-4');
+        if (!contentContainer) return;
+
+        // URLs que NO deben cargarse via SPA (requieren recarga completa)
+        const excludedPaths = ['/logout/', '/register/'];
+
+        function isExcluded(url) {
+            return excludedPaths.some(function(path) { return url.includes(path); });
+        }
+
+        function isSameOrigin(url) {
+            try {
+                const parsed = new URL(url, window.location.origin);
+                return parsed.origin === window.location.origin;
+            } catch(e) { return false; }
+        }
+
+        // Carga una URL via fetch y reemplaza el contenido con animación
+        function spaNavigate(url, pushState) {
+            // Animación de salida
+            contentContainer.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+            contentContainer.style.opacity = '0';
+            contentContainer.style.transform = 'translateY(12px)';
+
+            fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin'
+            })
+            .then(function(response) { return response.text(); })
+            .then(function(html) {
+                // Parsear el HTML completo y extraer el contenido del .container.mt-4
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newContent = doc.querySelector('.container.mt-4');
+                const newTitle = doc.querySelector('title');
+
+                if (newContent) {
+                    // Reemplazar contenido
+                    contentContainer.innerHTML = newContent.innerHTML;
+
+                    // Actualizar título
+                    if (newTitle) document.title = newTitle.textContent;
+
+                    // Actualizar URL en el navegador
+                    if (pushState !== false) {
+                        history.pushState({ spaUrl: url }, '', url);
+                    }
+
+                    // Ejecutar scripts embebidos en el nuevo contenido
+                    const scripts = contentContainer.querySelectorAll('script');
+                    scripts.forEach(function(oldScript) {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        oldScript.parentNode.replaceChild(newScript, oldScript);
+                    });
+
+                    // Re-inicializar validación regex en los nuevos inputs
+                    initRegexValidation();
+
+                    // Re-inicializar componentes Bootstrap (tooltips, etc.)
+                    if (typeof bootstrap !== 'undefined') {
+                        const tooltips = contentContainer.querySelectorAll('[data-bs-toggle="tooltip"]');
+                        tooltips.forEach(function(el) { new bootstrap.Tooltip(el); });
+                    }
+
+                    // Actualizar estado activo del navbar
+                    updateActiveNavLink(url);
+
+                    // Animación de entrada
+                    requestAnimationFrame(function() {
+                        contentContainer.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+                        contentContainer.style.opacity = '1';
+                        contentContainer.style.transform = 'translateY(0)';
+                    });
+
+                    // Scroll al inicio
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    // Si no se puede parsear, fallback a recarga tradicional
+                    window.location.href = url;
+                }
+            })
+            .catch(function() {
+                // En caso de error, navegar tradicionalmente
+                window.location.href = url;
+            });
+        }
+
+        // Actualiza la clase activa en los links del navbar
+        function updateActiveNavLink(currentUrl) {
+            document.querySelectorAll('.crm-navbar .nav-link').forEach(function(link) {
+                link.classList.remove('active');
+                link.style.color = '';
+                if (link.getAttribute('href') === currentUrl ||
+                    currentUrl.includes(link.getAttribute('href'))) {
+                    link.style.color = 'var(--accent-cyan) !important';
+                }
+            });
+        }
+
+        // Interceptar clicks en links de navegación
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+
+            const href = link.getAttribute('href');
+
+            // Ignorar: links externos, logout, links con target, botones de acción, anchors, javascript
+            if (!href ||
+                href.startsWith('#') ||
+                href.startsWith('javascript:') ||
+                link.hasAttribute('target') ||
+                link.hasAttribute('download') ||
+                link.classList.contains('crm-nav-btn') ||
+                link.onclick ||
+                !isSameOrigin(href) ||
+                isExcluded(href)) {
+                return;
+            }
+
+            // Solo interceptar links del navbar
+            if (link.closest('.crm-navbar')) {
+                e.preventDefault();
+                spaNavigate(href, true);
+            }
+        });
+
+        // Soportar navegación con botones adelante/atrás del navegador
+        window.addEventListener('popstate', function(e) {
+            if (e.state && e.state.spaUrl) {
+                spaNavigate(e.state.spaUrl, false);
+            }
+        });
+
+        // Guardar la URL inicial en el historial
+        history.replaceState({ spaUrl: window.location.href }, '', window.location.href);
+    })();
+    </script>
+
+    <!-- ============================================= -->
+    <!--  VALIDACIÓN REGEX EN TIEMPO REAL (Frontend)   -->
+    <!-- ============================================= -->
+    <style>
+        .regex-error {
+            color: #f87171;
+            font-size: 0.78rem;
+            font-family: var(--font-main);
+            margin-top: 0.3rem;
+            padding-left: 0.2rem;
+            animation: fadeInError 0.3s ease;
+            display: block;
+        }
+        @keyframes fadeInError {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .form-control.is-regex-valid {
+            border-color: rgba(0, 255, 157, 0.5) !important;
+            box-shadow: 0 0 0 2px rgba(0, 255, 157, 0.15) !important;
+        }
+        .form-control.is-regex-invalid {
+            border-color: rgba(239, 68, 68, 0.5) !important;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15) !important;
+        }
+    </style>
+
+    <script>
+    function initRegexValidation() {
+        // Seleccionar todos los inputs que tienen data-pattern
+        const inputs = document.querySelectorAll('input[data-pattern], textarea[data-pattern]');
+
+        inputs.forEach(function(input) {
+            // Evitar duplicar listeners
+            if (input.dataset.regexBound) return;
+            input.dataset.regexBound = 'true';
+
+            const pattern = input.getAttribute('data-pattern');
+            const errorMsg = input.getAttribute('data-regex-msg') || 'Formato inválido';
+            let errorEl = null;
+
+            function validate() {
+                const value = input.value.trim();
+
+                // Si está vacío y el campo no es requerido, limpiar estado
+                if (value === '' && !input.hasAttribute('required')) {
+                    input.classList.remove('is-regex-valid', 'is-regex-invalid');
+                    if (errorEl) { errorEl.remove(); errorEl = null; }
+                    return;
+                }
+
+                // Si está vacío y es requerido, no validar regex aún
+                if (value === '') {
+                    input.classList.remove('is-regex-valid', 'is-regex-invalid');
+                    if (errorEl) { errorEl.remove(); errorEl = null; }
+                    return;
+                }
+
+                try {
+                    const regex = new RegExp(pattern);
+                    if (regex.test(value)) {
+                        // Válido
+                        input.classList.add('is-regex-valid');
+                        input.classList.remove('is-regex-invalid');
+                        if (errorEl) { errorEl.remove(); errorEl = null; }
+                    } else {
+                        // Inválido
+                        input.classList.add('is-regex-invalid');
+                        input.classList.remove('is-regex-valid');
+                        if (!errorEl) {
+                            errorEl = document.createElement('small');
+                            errorEl.className = 'regex-error';
+                            errorEl.textContent = '⚠ ' + errorMsg;
+                            input.parentNode.insertBefore(errorEl, input.nextSibling);
+                        }
+                    }
+                } catch(e) {
+                    // Pattern inválido, ignorar
+                }
+            }
+
+            // Validar al escribir (con debounce) y al salir del campo
+            let timeout;
+            input.addEventListener('input', function() {
+                clearTimeout(timeout);
+                timeout = setTimeout(validate, 400);
+            });
+            input.addEventListener('blur', validate);
+        });
+    }
+
+    // Inicializar al cargar la página
+    document.addEventListener('DOMContentLoaded', initRegexValidation);
+    </script>
+</body>
+</html>
