@@ -1,0 +1,193 @@
+<!-- navbar.html -->
+<style>
+    .crm-navbar {
+        background: rgba(11, 15, 26, 0.85) !important;
+        backdrop-filter: blur(20px) saturate(1.5);
+        -webkit-backdrop-filter: blur(20px) saturate(1.5);
+        border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+        box-shadow: 0 4px 30px rgba(0, 240, 255, 0.05);
+        padding: 0.8rem 0;
+        transition: all 0.3s ease;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .crm-navbar::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-magenta), transparent);
+        box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .crm-navbar .navbar-brand {
+        font-family: var(--font-main);
+        font-weight: 700;
+        font-size: 1.35rem;
+        background: linear-gradient(135deg, var(--accent-magenta), var(--accent-cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.02em;
+        transition: opacity 0.2s ease;
+        text-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .crm-navbar .navbar-brand:hover {
+        opacity: 0.85;
+    }
+
+    .crm-navbar .nav-link {
+        font-family: var(--font-main);
+        color: var(--text-secondary) !important;
+        font-size: 0.9rem;
+        font-weight: 500;
+        padding: 0.5rem 1rem !important;
+        border-radius: 8px;
+        transition: all 0.25s ease;
+        position: relative;
+    }
+
+    .crm-navbar .nav-link:hover {
+        color: var(--text-primary) !important;
+        background: rgba(0, 240, 255, 0.08);
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+    }
+
+    .crm-navbar .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 2px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+        border-radius: 1px;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        transform: translateX(-50%);
+        box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    .crm-navbar .nav-link:hover::after {
+        width: 70%;
+    }
+
+    .crm-navbar .navbar-toggler {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0.35rem 0.65rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .crm-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    .crm-navbar .navbar-toggler-icon {
+        filter: brightness(0.8);
+    }
+
+    /* Navbar Action Buttons (Logout) */
+    .crm-nav-btn {
+        border: 1px solid rgba(224, 36, 195, 0.4) !important;
+        border-radius: 20px !important;
+        padding: 0.4rem 1.2rem !important;
+        color: #fff !important;
+        background: rgba(224, 36, 195, 0.1) !important;
+        transition: all 0.3s ease !important;
+        margin-left: 0.5rem;
+    }
+
+    .crm-nav-btn:hover {
+        background: rgba(224, 36, 195, 0.2) !important;
+        box-shadow: 0 0 15px rgba(224, 36, 195, 0.4) !important;
+        transform: translateY(-2px);
+    }
+
+    .crm-nav-btn::after {
+        display: none; /* No underline for buttons */
+    }
+
+    /* Badge de Rol en el Navbar */
+    .crm-role-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.25rem 0.7rem;
+        border-radius: 20px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        margin-left: 0.6rem;
+        vertical-align: middle;
+        font-family: var(--font-main);
+    }
+
+    .crm-role-badge-admin {
+        background: rgba(0, 240, 255, 0.15);
+        color: #00f0ff;
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+    }
+
+    .crm-role-badge-user {
+        background: rgba(139, 92, 246, 0.15);
+        color: #a78bfa;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+</style>
+
+<nav class="navbar navbar-expand-lg crm-navbar">
+  <div class="container-fluid" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
+    <!-- El enlace de la marca que redirige a la página de inicio href="{% url 'home' %} -->
+    <a class="navbar-brand" href="{% if user.is_authenticated %}{% url 'user_profile' %}{% else %}{% url 'home' %}{% endif %}">D'Gala</a>
+    {% if user.is_authenticated %}
+      {% if user.is_staff %}
+        <span class="crm-role-badge crm-role-badge-admin">🛡️ Admin</span>
+      {% else %}
+        <span class="crm-role-badge crm-role-badge-user">👤 Usuario</span>
+      {% endif %}
+    {% endif %}
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0" style="gap: 0.25rem;">
+
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}" style="margin-right: 1rem;">Inicio</a>
+        </li>
+        {% if user.is_staff %}
+        <!-- Solo visible para Staff/Admin -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'users_list' %}" style="margin-right: 1rem;">👥 Usuarios</a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'user_profile' %}" style="margin-right: 1rem;">Mi Perfil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'historial_lonas_list' %}" style="margin-right: 1rem;">Historial Lonas</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link crm-nav-btn" href="{% url 'logout' %}">Cerrar sesión <span style="font-size: 0.9em; margin-left: 4px;">✕</span></a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'register' %}">Registrarse</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">Iniciar sesión</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
