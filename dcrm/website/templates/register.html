@@ -1,0 +1,317 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .register-split {
+        min-height: calc(100vh - 52px);
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Form Panel (Left) */
+    .register-panel-form {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 3rem 4rem;
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Graphic Panel (Right) */
+    .register-panel-graphic {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 3rem 2.5rem;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(200deg, rgba(0, 240, 255, 0.1) 0%, rgba(224, 36, 195, 0.08) 50%, rgba(5, 5, 16, 0.9) 100%);
+    }
+
+    .register-panel-graphic::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(224, 36, 195, 0.15) 0%, transparent 60%);
+        pointer-events: none;
+    }
+
+    .register-float-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        animation: gentleFloat 4s ease-in-out infinite;
+        filter: drop-shadow(0 4px 20px rgba(0, 240, 255, 0.4));
+        position: relative;
+        z-index: 1;
+    }
+
+    @keyframes gentleFloat {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        25% { transform: translateY(-8px) rotate(2deg); }
+        75% { transform: translateY(-4px) rotate(-2deg); }
+    }
+
+    .register-welcome {
+        text-align: center;
+        z-index: 1;
+        max-width: 480px;
+        position: relative;
+        animation: fadeInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    
+    @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .register-welcome h1 {
+        font-family: var(--font-main);
+        font-size: 2.8rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #fff 0%, #e024c3 50%, #00f0ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 30px rgba(224, 36, 195, 0.3);
+    }
+
+    .register-welcome p {
+        font-size: 1.05rem;
+        color: #94a3b8;
+        line-height: 1.7;
+    }
+
+    /* Form styling */
+    .register-form-header {
+        margin-bottom: 2.5rem;
+        animation: fadeInUp 0.5s both;
+    }
+
+    .register-form-header h2 {
+        font-family: var(--font-main);
+        font-weight: 700;
+        font-size: 1.8rem;
+        color: #f1f5f9;
+        letter-spacing: -0.02em;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        animation: fadeInUp 0.5s both;
+    }
+    
+    /* Cascade animations */
+    .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .form-group:nth-child(2) { animation-delay: 0.15s; }
+    .form-group:nth-child(3) { animation-delay: 0.2s; }
+    .form-group:nth-child(4) { animation-delay: 0.25s; }
+    .form-group:nth-child(5) { animation-delay: 0.3s; }
+    .form-group:nth-child(6) { animation-delay: 0.35s; }
+    .form-group:nth-child(7) { animation-delay: 0.4s; }
+    .form-group:nth-child(8) { animation-delay: 0.45s; }
+    .form-group:nth-child(9) { animation-delay: 0.5s; }
+    .form-group:nth-child(10) { animation-delay: 0.55s; }
+    .form-group:nth-child(11) { animation-delay: 0.6s; }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .register-panel-form form label {
+        font-family: var(--font-main);
+        color: #94a3b8;
+        font-weight: 500;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        display: block;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    .register-panel-form form input[type="text"],
+    .register-panel-form form input[type="email"],
+    .register-panel-form form input[type="password"] {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 12px !important;
+        color: #f1f5f9 !important;
+        font-family: var(--font-main);
+        font-size: 0.95rem;
+        padding: 0.85rem 1rem !important;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        outline: none !important;
+    }
+
+    .register-panel-form form input:focus {
+        border-color: var(--accent-magenta) !important;
+        box-shadow: 0 0 0 2px rgba(224, 36, 195, 0.2), 0 0 15px rgba(224, 36, 195, 0.15) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+    }
+
+    .register-panel-form .form-text,
+    .register-panel-form .helptext {
+        font-size: 0.75rem !important;
+        color: #475569 !important;
+        margin-top: 0.4rem;
+    }
+
+    .register-btn {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #e024c3 0%, #00f0ff 100%);
+        color: #0b0f1a !important;
+        border: none;
+        padding: 0.9rem 2rem;
+        font-family: var(--font-main);
+        font-size: 1rem;
+        font-weight: 800;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1.5rem;
+        text-transform: uppercase;
+        box-shadow: 0 0 15px rgba(224, 36, 195, 0.4), 0 0 30px rgba(0, 240, 255, 0.2);
+        animation: fadeInUp 0.5s both 0.7s;
+    }
+
+    .register-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 25px rgba(224, 36, 195, 0.6), 0 0 50px rgba(0, 240, 255, 0.4);
+    }
+
+    .register-footer {
+        text-align: left;
+        margin-top: 1.5rem;
+        animation: fadeInUp 0.5s both 0.8s;
+    }
+    .register-footer span { color: #64748b; font-size: 0.9rem; }
+    .register-footer a { color: var(--accent-cyan); font-weight: 600; text-decoration: none; transition: color 0.2s ease; }
+    .register-footer a:hover { color: #fff; text-shadow: 0 0 10px var(--accent-cyan); }
+
+    @media (max-width: 768px) {
+        .register-split { flex-direction: column-reverse; }
+        .register-panel-graphic { padding: 3rem 1.5rem; }
+        .register-panel-form { padding: 2rem 1.5rem; }
+        .form-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="register-split">
+    <div class="register-panel-form">
+        <div class="register-form-header">
+            <h2>✨ Crear cuenta galáctica</h2>
+        </div>
+
+        <form method="post" action="">
+            {% csrf_token %}
+            {% if form.errors %}
+            <div class="alert alert-warning alert-dismissible fade show" role="alert" style="margin: 0 0 1.5rem 0;">
+                <strong>Error de registro:</strong> por favor revise los datos.
+                <ul>
+                    {% for field in form %}
+                        {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                    {% endfor %}
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+
+            <div class="form-grid">
+                <!-- REORDERED: Email and Phone first -->
+                <div class="form-group">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                </div>
+                <div class="form-group">
+                    {{ form.phone.label_tag }}
+                    {{ form.phone }}
+                </div>
+
+                <!-- Name & Last Name -->
+                <div class="form-group">
+                    {{ form.first_name.label_tag }}
+                    {{ form.first_name }}
+                </div>
+                <div class="form-group">
+                    {{ form.last_name.label_tag }}
+                    {{ form.last_name }}
+                </div>
+
+                <!-- Username -->
+                <div class="form-group full-width">
+                    {{ form.username.label_tag }}
+                    {{ form.username }}
+                    {% if form.username.help_text %}<small class="form-text">{{ form.username.help_text|safe }}</small>{% endif %}
+                </div>
+
+                <!-- Address -->
+                <div class="form-group full-width">
+                    {{ form.address.label_tag }}
+                    {{ form.address }}
+                </div>
+
+                <!-- City, State, Zip -->
+                <div class="form-group">
+                    {{ form.city.label_tag }}
+                    {{ form.city }}
+                </div>
+                <div class="form-group">
+                    {{ form.state.label_tag }}
+                    {{ form.state }}
+                </div>
+                <div class="form-group full-width">
+                    {{ form.zip_code.label_tag }}
+                    {{ form.zip_code }}
+                </div>
+
+                <!-- Passwords -->
+                <div class="form-group">
+                    {{ form.password1.label_tag }}
+                    {{ form.password1 }}
+                    {% if form.password1.help_text %}<small class="form-text">{{ form.password1.help_text|safe }}</small>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.password2.label_tag }}
+                    {{ form.password2 }}
+                    {% if form.password2.help_text %}<small class="form-text">{{ form.password2.help_text|safe }}</small>{% endif %}
+                </div>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Registrarse →
+            </button>
+        </form>
+
+        <div class="register-footer">
+            <span>¿Ya eres un explorador? </span>
+            <a href="{% url 'home' %}">Inicia sesión</a>
+        </div>
+    </div>
+
+    <div class="register-panel-graphic">
+        <div class="register-float-icon">
+            🛰️
+        </div>
+        <div class="register-welcome">
+            <h1>Únete a la Galaxia</h1>
+            <p>Conecta con todos tus contactos a la velocidad de la luz. Un CRM diseñado para el futuro.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
