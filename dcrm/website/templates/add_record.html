@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .record-container {
+        min-height: calc(100vh - 52px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 1.5rem;
+    }
+
+    .record-card {
+        width: 100%;
+        max-width: 600px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 2.5rem 2.5rem 2rem;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        position: relative;
+        overflow: hidden;
+        animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    .record-card::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #6366f1, #8b5cf6, transparent);
+        border-radius: 2px;
+    }
+
+    @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .record-icon {
+        text-align: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .record-icon span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #10b981, #3b82f6);
+        font-size: 1.6rem;
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    .record-title {
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        font-size: 1.6rem;
+        color: #f1f5f9;
+        text-align: center;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.3rem;
+    }
+
+    .record-subtitle {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.88rem;
+        color: #64748b;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    /* Form styling */
+    .record-card form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+    }
+
+    .record-card form p {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+        animation: fadeInUp 0.5s both;
+    }
+    
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .record-card form p:nth-child(1) { animation-delay: 0.1s; }
+    .record-card form p:nth-child(2) { animation-delay: 0.15s; }
+    .record-card form p:nth-child(3) { animation-delay: 0.2s; }
+    .record-card form p:nth-child(4) { animation-delay: 0.25s; }
+    .record-card form p:nth-child(5) { animation-delay: 0.3s; grid-column: 1 / -1; }
+    .record-card form p:nth-child(6) { animation-delay: 0.35s; }
+    .record-card form p:nth-child(7) { animation-delay: 0.4s; }
+    .record-card form p:nth-child(8) { animation-delay: 0.45s; }
+
+    .record-card form input[type="text"],
+    .record-card form input[type="email"] {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 12px !important;
+        color: #f1f5f9 !important;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.92rem;
+        padding: 0.8rem 1rem !important;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        outline: none !important;
+    }
+
+    .record-card form input[type="text"]:focus,
+    .record-card form input[type="email"]:focus {
+        border-color: rgba(16, 185, 129, 0.5) !important;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12), 0 4px 16px rgba(16, 185, 129, 0.08) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+    }
+
+    .record-card form input::placeholder {
+        color: #475569 !important;
+    }
+
+    .record-card form label {
+        font-family: 'Inter', sans-serif;
+        color: #94a3b8;
+        font-weight: 500;
+        font-size: 0.82rem;
+        margin-bottom: 0.4rem;
+        display: block;
+        letter-spacing: 0.02em;
+    }
+
+    .record-card .btn-primary,
+    .record-card button[type="submit"] {
+        grid-column: 1 / -1;
+        width: 100%;
+        background: linear-gradient(135deg, #00ff9d 0%, #00a8ff 100%) !important;
+        color: #0b0f1a !important;
+        border: none !important;
+        padding: 0.85rem 2rem !important;
+        font-family: var(--font-main) !important;
+        font-size: 0.95rem !important;
+        font-weight: 800 !important;
+        border-radius: 12px !important;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        margin-top: 1rem;
+        letter-spacing: 0.01em;
+        position: relative;
+        overflow: hidden;
+        animation: scaleIn 0.5s both 0.6s;
+    }
+
+    .record-card .btn-primary:hover,
+    .record-card button[type="submit"]:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.35), 0 0 50px rgba(16, 185, 129, 0.1) !important;
+    }
+
+    .record-footer {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .record-footer a {
+        color: #94a3b8;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-size: 0.88rem;
+    }
+
+    .record-footer a:hover {
+        color: #f1f5f9;
+    }
+</style>
+
+<div class="record-container">
+    <div class="record-card">
+        <div class="record-icon">
+            <span>📝</span>
+        </div>
+        <h1 class="record-title">Añadir Registro</h1>
+        <p class="record-subtitle">Ingresa los datos del nuevo cliente en el CRM</p>
+
+        <form method="POST" action="{% url 'add_record' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary">
+                Guardar Registro →
+            </button>
+        </form>
+
+        <div class="record-footer">
+            <a href="{% url 'home' %}">← Volver al inicio</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
