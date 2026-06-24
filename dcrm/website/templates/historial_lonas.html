@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .crm-container {
+        padding: 3rem;
+        min-height: calc(100vh - 52px);
+        background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+    }
+
+    .crm-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .crm-header-row h1 {
+        font-family: var(--font-main);
+        font-size: 2.2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #00f0ff 0%, #e024c3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0;
+    }
+
+    .crm-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, #00ff9d 0%, #00a8ff 100%);
+        color: #0b0f1a !important;
+        font-weight: 700;
+        padding: 0.8rem 1.5rem;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+    }
+
+    .crm-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 255, 157, 0.3);
+    }
+
+    /* ---- Table Overhaul: Floating 3D Cards ---- */
+    .crm-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 0.8rem;
+        font-family: var(--font-main);
+        font-size: 0.95rem;
+    }
+
+    .crm-table thead th {
+        color: #94a3b8;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.8rem;
+        padding: 1rem 1.5rem;
+        border: none;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+    }
+
+    .crm-table thead th:first-child { padding-left: 2.5rem; }
+    .crm-table thead th:last-child { padding-right: 2.5rem; }
+
+    .crm-table tbody tr {
+        background: rgba(255, 255, 255, 0.04);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        animation: fadeInUp 0.5s both;
+        cursor: pointer;
+    }
+
+    .crm-table tbody tr td {
+        padding: 1.2rem 1.5rem;
+        color: #f1f5f9;
+        border: none;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .crm-table tbody tr td:first-child { 
+        border-top-left-radius: 12px; 
+        border-bottom-left-radius: 12px; 
+        padding-left: 2.5rem; 
+    }
+    .crm-table tbody tr td:last-child { 
+        border-top-right-radius: 12px; 
+        border-bottom-right-radius: 12px; 
+        padding-right: 2.5rem; 
+    }
+
+    .crm-table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+    .crm-table tbody tr:nth-child(2) { animation-delay: 0.15s; }
+    .crm-table tbody tr:nth-child(3) { animation-delay: 0.2s; }
+    .crm-table tbody tr:nth-child(4) { animation-delay: 0.25s; }
+    .crm-table tbody tr:nth-child(5) { animation-delay: 0.3s; }
+    .crm-table tbody tr:nth-child(6) { animation-delay: 0.35s; }
+    .crm-table tbody tr:nth-child(n+7) { animation-delay: 0.4s; }
+
+    .crm-table tbody tr:hover {
+        transform: translateY(-4px) scale(1.01);
+        background: rgba(0, 240, 255, 0.08);
+        box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15), inset 0 0 0 1px var(--accent-cyan);
+    }
+
+    .badge-accion {
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    
+    .badge-ingreso { background: rgba(0, 255, 157, 0.15); color: #00ff9d; }
+    .badge-descuento { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .badge-ajuste_manual { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+    .badge-agotado { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+
+</style>
+
+<div class="crm-container">
+    <div class="crm-header-row">
+        <h1>Historial de Lonas</h1>
+        {% if user.is_staff %}
+        <a href="{% url 'add_historial_lona' %}" class="crm-btn-primary">+ Añadir Registro</a>
+        {% endif %}
+    </div>
+
+    {% if registros %}
+    <div class="table-responsive" style="overflow-x: auto; padding-bottom: 2rem;">
+        <table class="crm-table">
+            <thead>
+                <tr>
+                    <th>Lona ID</th>
+                    <th>Acción</th>
+                    <th>Talla</th>
+                    <th>Cant. Cambio</th>
+                    <th>Cant. Restante</th>
+                    <th>Creado En</th>
+                    <th>Usuario</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in registros %}
+                <tr onclick="window.location='{% url 'historial_lona_record' item.id %}'">
+                    <td><strong>#{{ item.lona_id }}</strong></td>
+                    <td>
+                        <span class="badge-accion badge-{{ item.accion }}">
+                            {{ item.get_accion_display }}
+                        </span>
+                    </td>
+                    <td>{{ item.talla|default:"-" }}</td>
+                    <td style="font-weight: 700; color: {% if item.cantidad_cambio > 0 %}#00ff9d{% elif item.cantidad_cambio < 0 %}#fca5a5{% else %}#94a3b8{% endif %};">
+                        {% if item.cantidad_cambio > 0 %}+{% endif %}{{ item.cantidad_cambio }}
+                    </td>
+                    <td>{{ item.cantidad_restante|default:"-" }}</td>
+                    <td>{{ item.creado_en|date:"d/m/Y H:i" }}</td>
+                    <td>{{ item.creado_por.username|default:"Sistema" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 4rem; background: rgba(255,255,255,0.02); border-radius: 20px;">
+        <h2 style="color: #94a3b8; font-family: var(--font-main);">No hay registros en el historial de lonas.</h2>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

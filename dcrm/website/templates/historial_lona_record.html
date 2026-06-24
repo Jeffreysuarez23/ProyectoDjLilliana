@@ -1,0 +1,283 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .detail-container {
+        min-height: calc(100vh - 52px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 3rem 1.5rem;
+    }
+
+    .detail-card {
+        width: 100%;
+        max-width: 900px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+        animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Sidebar / Header */
+    .detail-sidebar {
+        flex: 0 0 300px;
+        background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(224, 36, 195, 0.15));
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 3rem 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+    }
+
+    .detail-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, var(--accent-magenta), var(--accent-cyan));
+        color: #0b0f1a;
+        font-size: 2.5rem;
+        font-weight: 800;
+        font-family: var(--font-main);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 8px 24px rgba(0, 240, 255, 0.4);
+        animation: avatarPulse 2.5s infinite alternate ease-in-out;
+    }
+
+    .detail-name {
+        font-family: var(--font-main);
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #f1f5f9;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .detail-id {
+        font-size: 0.85rem;
+        color: var(--accent-cyan);
+        font-weight: 600;
+        background: rgba(0, 240, 255, 0.1);
+        padding: 0.3rem 0.8rem;
+        border-radius: 12px;
+        display: inline-block;
+        margin-bottom: 2rem;
+    }
+
+    /* Actions moved to Sidebar */
+    .detail-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        width: 100%;
+        margin-top: auto;
+    }
+
+    .detail-btn {
+        width: 100%;
+        padding: 0.85rem 1.5rem;
+        border-radius: 12px;
+        font-family: var(--font-main);
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+    }
+
+    .detail-btn-back {
+        background: rgba(255, 255, 255, 0.08);
+        color: #f1f5f9;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .detail-btn-back:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+    }
+
+    .detail-btn-edit {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #fff;
+        border: none;
+    }
+    .detail-btn-edit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    }
+
+    .detail-btn-delete {
+        background: rgba(239, 68, 68, 0.1);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .detail-btn-delete:hover {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fecaca;
+    }
+
+    /* Main Body */
+    .detail-body {
+        flex: 1;
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .detail-item {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        border-radius: 12px;
+        padding: 1.2rem 1.5rem;
+        animation: fadeInLeft 0.5s both;
+    }
+
+    @keyframes fadeInLeft {
+        from { opacity: 0; transform: translateX(20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    .detail-item:nth-child(1) { animation-delay: 0.1s; }
+    .detail-item:nth-child(2) { animation-delay: 0.2s; }
+    .detail-item:nth-child(3) { animation-delay: 0.3s; }
+    .detail-item:nth-child(4) { animation-delay: 0.4s; }
+    .detail-item:nth-child(5) { animation-delay: 0.5s; }
+    .detail-item:nth-child(6) { animation-delay: 0.6s; }
+
+    .detail-item.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .detail-label {
+        font-family: var(--font-main);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #94a3b8;
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+    .detail-value {
+        color: #f1f5f9;
+        font-size: 1.05rem;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+    @media (max-width: 768px) {
+        .detail-card {
+            flex-direction: column;
+        }
+        .detail-sidebar {
+            flex: none;
+            width: 100%;
+            border-right: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .detail-body {
+            padding: 2rem 1.5rem;
+        }
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="detail-container">
+    <div class="detail-card">
+        
+        <div class="detail-sidebar">
+            <div class="detail-avatar">
+                {{ historial.get_accion_display|make_list|first|upper }}
+            </div>
+            <h2 class="detail-name">Lona #{{ historial.lona_id }}</h2>
+            <span class="detail-id">Registro #{{ historial.id }}</span>
+            
+            <div class="detail-actions">
+                {% if user.is_staff %}
+                <a href="{% url 'update_historial_lona' historial.id %}" class="detail-btn detail-btn-edit">
+                    ✏️ Editar
+                </a>
+                <a href="{% url 'delete_historial_lona' historial.id %}" class="detail-btn detail-btn-delete" onclick="return confirm('¿Estás seguro de que deseas eliminar este registro del historial?');">
+                    🗑️ Eliminar
+                </a>
+                {% endif %}
+                <a href="{% url 'historial_lonas_list' %}" class="detail-btn detail-btn-back" style="margin-top: 1rem;">
+                    ← Volver
+                </a>
+            </div>
+        </div>
+
+        <div class="detail-body">
+            <div class="detail-grid">
+                
+                <div class="detail-item">
+                    <span class="detail-label">Acción Realizada</span>
+                    <span class="detail-value" style="color: #00f0ff;">{{ historial.get_accion_display }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Fecha</span>
+                    <span class="detail-value">{{ historial.creado_en|date:"d M Y, H:i" }}</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Talla</span>
+                    <span class="detail-value">{{ historial.talla|default:"N/A" }}</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Orden Relacionada</span>
+                    <span class="detail-value">{% if historial.orden_item_id %}Item #{{ historial.orden_item_id }}{% else %}N/A{% endif %}</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Cant. Cambiada</span>
+                    <span class="detail-value" style="color: {% if historial.cantidad_cambio > 0 %}#00ff9d{% elif historial.cantidad_cambio < 0 %}#fca5a5{% else %}#f1f5f9{% endif %};">
+                        {% if historial.cantidad_cambio > 0 %}+{% endif %}{{ historial.cantidad_cambio }}
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Cant. Restante</span>
+                    <span class="detail-value">{{ historial.cantidad_restante|default:"N/A" }}</span>
+                </div>
+
+                <div class="detail-item full-width">
+                    <span class="detail-label">Notas / Justificación</span>
+                    <span class="detail-value" style="font-weight: 400; color: #cbd5e1;">{{ historial.notas|default:"No hay notas asociadas a este registro." }}</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
