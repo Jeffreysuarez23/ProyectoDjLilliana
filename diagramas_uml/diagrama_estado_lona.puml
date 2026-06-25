@@ -1,0 +1,36 @@
+@startuml Estados_Lona
+title Diagrama de Estados - Ciclo de Vida de Inventario Lonas
+
+[*] --> Ingresado : Recepción de Material (Ingreso)
+Ingresado --> Descontado : Material consumido en orden
+Ingresado --> Agotado : Stock llega a cero
+
+Descontado --> Descontado : Más consumo
+Descontado --> Agotado : Consumo total del material
+Agotado --> Ingresado : Reabastecimiento
+
+Ingresado --> Ajustado : Corrección manual de inventario
+Descontado --> Ajustado : Corrección manual de inventario
+
+Ajustado --> Descontado
+Ajustado --> Agotado
+
+state Ingresado {
+  Ingresado : cantidad_cambio > 0
+  Ingresado : cantidad_restante > 0
+}
+
+state Descontado {
+  Descontado : cantidad_cambio < 0
+  Descontado : cantidad_restante >= 0
+}
+
+state Agotado {
+  Agotado : cantidad_restante == 0
+}
+
+state Ajustado {
+  Ajustado : cantidad_cambio = N
+}
+
+@enduml

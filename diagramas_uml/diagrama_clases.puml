@@ -1,0 +1,55 @@
+@startuml Clases
+skinparam classAttributeIconSize 0
+
+package "dcrm.website.models" {
+    class Record {
+        + created_at : DateTimeField
+        + first_name : CharField
+        + last_name : CharField
+        + email : CharField
+        + phone_number : CharField
+        + address : CharField
+        + city : CharField
+        + state : CharField
+        + zip_code : CharField
+        + __str__() : String
+    }
+
+    class HistorialLona {
+        + lona_id : IntegerField
+        + orden_item_id : IntegerField
+        + accion : CharField
+        + talla : CharField
+        + cantidad_cambio : IntegerField
+        + cantidad_restante : IntegerField
+        + notas : TextField
+        + creado_en : DateTimeField
+        + creado_por : ForeignKey(User)
+        + __str__() : String
+    }
+}
+
+package "dcrm.website.forms" {
+    class UserRegisterForm {
+        + email : EmailField
+        + first_name : CharField
+        + last_name : CharField
+        + username : CharField
+        + clean() : dict
+    }
+
+    class RecordForm {
+        + Meta : class
+        + clean_phone_number() : String
+    }
+
+    class HistorialLonaForm {
+        + Meta : class
+    }
+}
+
+UserRegisterForm ..> Record : Validaciones comunes
+RecordForm ..> Record : Vinculado (ModelForm)
+HistorialLonaForm ..> HistorialLona : Vinculado (ModelForm)
+
+@enduml

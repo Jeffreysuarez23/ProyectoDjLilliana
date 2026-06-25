@@ -1,0 +1,34 @@
+@startuml Secuencia_CRUD_Lonas
+actor Admin
+participant "Browser (Frontend)" as Browser
+participant "Django URL Router" as Router
+participant "HistorialLona Views" as View
+participant "Django Form" as Form
+database "MariaDB" as DB
+
+Admin -> Browser: Clic en "Añadir Registro Lona"
+Browser -> Router: GET /add_historial_lona/ (SPA Fetch)
+Router -> View: add_historial_lona(request)
+View -> DB: Check is_staff()
+alt is_staff == True
+    View --> Browser: Devuelve HTML form_lona
+else is_staff == False
+    View --> Browser: 403 Forbidden / Redirect
+end
+
+Admin -> Browser: Llena datos y envía (POST)
+Browser -> Router: POST /add_historial_lona/
+Router -> View: add_historial_lona(request)
+View -> Form: is_valid() (Aplica Regex Validators)
+alt Formulario Válido
+    Form -> View: Datos procesados
+    View -> DB: INSERT INTO HistorialLona
+    DB --> View: Éxito
+    View --> Browser: Redirect a lista con alert-success
+    Browser -> Admin: Muestra notificación flotante
+else Errores Regex / Vacíos
+    Form --> View: Errores de validación
+    View --> Browser: Render HTML con alert-danger
+    Browser -> Admin: Muestra errores en rojo
+end
+@enduml

@@ -1,103 +1,114 @@
 # 📊 Django CRM & Sistema de Inventario de Lonas
 
-¡Bienvenido al proyecto **Django CRM (DCRM)**! Este es un sistema de gestión desarrollado en **Python** con el framework **Django** y base de datos **MariaDB/MySQL**. El sistema combina funcionalidades de gestión de clientes (CRM) y un módulo especializado de control de inventario y movimientos de "Lonas".
+Este proyecto es un sistema integral de **Customer Relationship Management (CRM)** fusionado con un sistema de **Control de Inventario de Lonas**, construido desde cero utilizando el framework web **Django** y **Python**.
+
+Está diseñado con una arquitectura segura, interfaces dinámicas de una sola página (SPA) y un estricto control de acceso basado en roles (RBAC).
 
 ---
 
 ## 🚀 Características Principales
 
-### 👥 Gestión de Usuarios y Autenticación
-- **Registro y Login:** Sistema de acceso seguro para usuarios.
-- **Perfiles:** Gestión de perfil de usuario.
-- **Gestión de Cuentas:** CRUD (Crear, Leer, Actualizar, Borrar) de usuarios registrados en el sistema.
+### 👥 1. Sistema de Roles y Autenticación (RBAC)
+- Autenticación segura mediante sesiones.
+- **Roles:** Administradores (`is_staff`) y Usuarios Regulares.
+- Los usuarios regulares pueden ver su perfil, navegar y consultar datos.
+- Solo los administradores tienen acceso al CRUD de clientes y gestión del inventario.
 
-### 📇 Módulo CRM (Customer Relationship Management)
-- Registro completo de clientes.
-- Control de datos de contacto: Nombre, Apellido, Email, Teléfono.
-- Datos de ubicación: Dirección, Ciudad, Estado, Código Postal.
-- Interfaz para añadir, visualizar, modificar y eliminar cada registro (CRUD).
+### 📇 2. Módulo CRM (Gestión de Clientes)
+- Gestión completa (Crear, Leer, Actualizar, Eliminar) de registros de clientes.
+- Control detallado de contacto: Nombre, Correo, Teléfono, Dirección, Código Postal.
+- Validación estricta mediante Expresiones Regulares (Regex) en el Frontend y Backend.
 
-### 📦 Módulo de Inventario (Historial de Lonas)
-- Control de inventario y trazabilidad de materiales (Lonas).
-- Registro de transacciones con los siguientes tipos de acciones:
-  - 📥 **Ingreso:** Entrada de nuevo material.
-  - 📤 **Descuento:** Consumo de material por orden.
-  - 🔧 **Ajuste Manual:** Correcciones de inventario.
-  - ❌ **Agotado:** Declaración de material sin stock.
-- Cálculo automático de la **Cantidad de Cambio** (+ o -) y el **Saldo Restante** en bodega.
-- Trazabilidad por ID de Orden, Talla, Notas y Usuario que realizó el movimiento.
+### 📦 3. Módulo de Inventario (Historial de Lonas)
+- Trazabilidad y movimientos de inventario de lonas.
+- 4 tipos de movimientos controlados:
+  - 📥 **Ingreso**
+  - 📤 **Descuento**
+  - 🔧 **Ajuste Manual**
+  - ❌ **Agotado**
+- Cálculo dinámico de stock restante basado en historial.
 
----
-
-## 🛠️ Tecnologías y Requisitos
-
-- **Python:** 3.10 o superior.
-- **Framework:** Django 4.2.11 LTS.
-- **Base de Datos:** MariaDB / MySQL (mediante XAMPP o servidor local).
-- **Controlador DB:** `PyMySQL` (integrado internamente en lugar de `mariadb` para evitar errores de compilación de C++ en Windows).
-- **Entorno Virtual:** Soporte para `venv` (Recomendado usar `myenv` configurado localmente).
+### ✨ 4. Interfaz Moderna y Reactiva (SPA)
+- Diseño basado en temas oscuros modernos (Dark Mode).
+- Navegación asíncrona SPA (Single Page Application) vía API Fetch, eliminando recargas de página molestas.
+- Sistema de Alertas Dinámicas (Notificaciones flotantes).
 
 ---
 
-## ⚙️ Instalación y Configuración
+## 🛡️ Capas de Seguridad Implementadas
 
-Sigue estos pasos para configurar el proyecto en tu máquina local por primera vez.
-
-### 1. Clonar o Ubicar el Proyecto
-Asegúrate de que el proyecto esté ubicado en tu entorno local (ej. `C:\xampp\htdocs\ProyectoDjviernes`).
-
-### 2. Configurar la Base de Datos
-- Abre XAMPP y enciende los módulos de **Apache** y **MySQL**.
-- Crea una base de datos en phpMyAdmin llamada `proyecto-viernes` (o importa el archivo `ecommerce (10).sql` si se provee como volcado inicial).
-
-### 3. Activar el Entorno Virtual
-Abre una terminal (PowerShell) en la raíz del proyecto y ejecuta:
-```powershell
-.\myenv\Scripts\Activate.ps1
-```
-*(Si usas un entorno diferente, reemplaza `myenv` por el nombre de tu carpeta).*
-
-### 4. Instalar Dependencias
-Una vez activado el entorno, instala los paquetes necesarios:
-```powershell
-pip install -r requirements.txt
-pip install pymysql
-```
-
-### 5. Migraciones
-Aplica las estructuras de la base de datos:
-```powershell
-cd dcrm
-python manage.py makemigrations
-python manage.py migrate
-```
-
-### 6. Iniciar el Servidor de Desarrollo
-```powershell
-python manage.py runserver
-```
-
-¡Listo! El proyecto debería estar corriendo en `http://127.0.0.1:8000/`.
+1. **Red:** Preparado para HTTPS (`SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE`).
+2. **Aplicación:** Protección contra XSS y Clickjacking (`SECURE_BROWSER_XSS_FILTER`, `X_FRAME_OPTIONS`).
+3. **Servidor:** Auto-expiración de sesiones.
+4. **Base de Datos:** Protección contra Inyección SQL mediante el ORM parametrizado de Django.
 
 ---
 
-## 📁 Estructura del Proyecto
+## 🛠️ Stack Tecnológico
 
-```text
-ProyectoDjviernes/
-├── dcrm/                   # Carpeta principal de configuraciones de Django
-│   ├── dcrm/               # Configuraciones (settings.py, urls.py, __init__.py con parche PyMySQL)
-│   ├── website/            # App principal del proyecto (Modelos, Vistas, Templates)
-│   └── manage.py           # Script principal de Django
-├── myenv/                  # Entorno virtual con las dependencias
-├── README.md               # Este archivo
-└── requirements.txt        # Lista de dependencias de Python
-```
+- **Backend:** Python 3.10+, Django 4.2 LTS
+- **Base de Datos:** MariaDB / MySQL (mediante PyMySQL)
+- **Frontend:** HTML5, Vanilla JavaScript, Bootstrap 5, CSS3 Custom Properties
+- **Documentación UML:** PlantUML
 
 ---
 
-## 🛡️ Seguridad
-El archivo `settings.py` cuenta con directivas de seguridad listas para producción (Cookies seguras, CSRF, HSTS, prevención de clickjacking, etc.). **Nota:** Si pasas el proyecto a producción, recuerda cambiar `DEBUG = True` a `DEBUG = False`.
+## ⚙️ Instalación y Despliegue Local
+
+### Requisitos Previos
+- Python 3.10+
+- XAMPP (Apache y MySQL activados)
+
+### Pasos de Instalación
+
+1. **Clonar repositorio:**
+   ```bash
+   git clone https://github.com/TU-USUARIO/ProyectoDjLilliana.git
+   cd ProyectoDjLilliana
+   ```
+
+2. **Crear base de datos en MariaDB/MySQL:**
+   - Abre phpMyAdmin (`http://localhost/phpmyadmin`).
+   - Crea una base de datos vacía llamada `proyecto-viernes`.
+
+3. **Activar Entorno Virtual:**
+   ```powershell
+   # En Windows PowerShell
+   .\myenv\Scripts\activate
+   ```
+
+4. **Instalar Dependencias:**
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+5. **Aplicar Migraciones Estructurales:**
+   ```powershell
+   cd dcrm
+   python manage.py makemigrations
+   python manage.py migrate
+   ```
+
+6. **Crear un Superusuario (Administrador):**
+   ```powershell
+   python manage.py createsuperuser
+   ```
+
+7. **Arrancar el servidor:**
+   ```powershell
+   python manage.py runserver
+   ```
+   Accede a `http://localhost:8000` en tu navegador de preferencia.
 
 ---
-*Documentación generada automáticamente basada en el análisis del código fuente del proyecto.*
+
+## 📐 Diagramas UML
+Los modelos de arquitectura y lógica del negocio se encuentran en la carpeta `/diagramas_uml/` en formato PlantUML (`.puml`). Se incluyen:
+- Casos de Uso
+- Modelo Entidad Relación (BD)
+- Diagrama de Secuencia (Flujo CRUD)
+- Diagrama de Clases
+- Diagrama de Estados (Lonas)
+
+---
+*Desarrollado como proyecto académico de grado - Arquitectura y Calidad de Software.*

@@ -1,0 +1,50 @@
+@startuml Casos_De_Uso
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Administrador (Staff)" as Admin
+actor "Usuario Regular" as User
+
+rectangle "Django CRM & Inventario" {
+    
+    usecase "Iniciar Sesión" as UC_Login
+    usecase "Ver Perfil Propio" as UC_Profile
+    usecase "Consultar Clientes" as UC_ReadCRM
+    usecase "Consultar Lonas" as UC_ReadLonas
+    
+    usecase "Añadir Cliente" as UC_AddCRM
+    usecase "Editar/Eliminar Cliente" as UC_ModCRM
+    usecase "Registrar Movimiento Lona" as UC_AddLona
+    usecase "Editar/Eliminar Movimiento Lona" as UC_ModLona
+    usecase "Gestionar Usuarios (CRUD)" as UC_Users
+    
+}
+
+User --> UC_Login
+User --> UC_Profile
+User --> UC_ReadCRM
+User --> UC_ReadLonas
+
+Admin --> UC_Login
+Admin --> UC_Profile
+Admin --> UC_ReadCRM
+Admin --> UC_ReadLonas
+
+Admin --> UC_AddCRM
+Admin --> UC_ModCRM
+Admin --> UC_AddLona
+Admin --> UC_ModLona
+Admin --> UC_Users
+
+note right of Admin
+  El administrador (is_staff=True) 
+  tiene acceso total de escritura.
+end note
+
+note bottom of User
+  El usuario normal (is_staff=False)
+  solo tiene permisos de lectura
+  fuera de su perfil.
+end note
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml Entidad_Relacion
+skinparam classAttributeIconSize 0
+hide methods
+
+entity "User (auth_user)" as User {
+  * id : int <<PK>>
+  --
+  * username : varchar
+  * email : varchar
+  * password : varchar
+  * is_active : bool
+  * is_staff : bool
+  date_joined : datetime
+}
+
+entity "Record (Clientes)" as Record {
+  * id : int <<PK>>
+  --
+  * first_name : varchar(50)
+  * last_name : varchar(50)
+  * email : varchar(100)
+  * phone_number : varchar(15)
+  address : varchar(100)
+  city : varchar(50)
+  state : varchar(50)
+  zip_code : varchar(20)
+  * created_at : datetime
+}
+
+entity "HistorialLona (Inventario)" as Lona {
+  * id : int <<PK>>
+  --
+  * lona_id : int
+  orden_item_id : int
+  * accion : varchar(20)
+  talla : varchar(10)
+  cantidad_cambio : int
+  cantidad_restante : int
+  notas : text
+  * creado_en : datetime
+  * creado_por_id : int <<FK>>
+}
+
+User "1" -- "0..*" Lona : Crea >
+note bottom of User: Tabla predeterminada de Django
+
+@enduml
